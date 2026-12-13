@@ -16,6 +16,7 @@ export const TEMPLATES = {
       { key: 'severity', label: 'Severity', type: 'field', emoji: '🚦' },
       { key: 'impactAssessment', label: 'Impact Assessment', type: 'list', emoji: '💥', hint: 'business impact on users, services, operations, customers (max 4)' },
       { key: 'briefSummary', label: 'Brief Summary', type: 'list', emoji: '📝', hint: 'what is happening; who is affected; response actions underway (2-4 bullets)' },
+      { key: 'timeline', label: 'Timeline', type: 'timeline', emoji: '🕑' },
       { key: 'nextCheckPoint', label: 'Next Check Point', type: 'field', emoji: '⏭️' },
       { key: 'teams', label: 'Teams Working On It', type: 'list', emoji: '👥', hint: 'team names only' }
     ]
@@ -31,6 +32,7 @@ export const TEMPLATES = {
       { key: 'currentStatus', label: 'Current Status', type: 'field', emoji: '🔄' },
       { key: 'impactAssessment', label: 'Impact Assessment', type: 'list', emoji: '💥', hint: 'updated business impact (max 4)' },
       { key: 'findings', label: 'Findings', type: 'list', emoji: '🔍', hint: 'latest findings and investigation updates (max 4)' },
+      { key: 'timeline', label: 'Timeline', type: 'timeline', emoji: '🕑' },
       { key: 'actionsTaken', label: 'Actions Taken', type: 'list', emoji: '✅', hint: 'completed actions' },
       { key: 'remainingActions', label: 'Remaining Actions', type: 'list', emoji: '⏳', hint: 'pending actions' },
       { key: 'nextCheckPoint', label: 'Next Check Point', type: 'field', emoji: '⏭️' },

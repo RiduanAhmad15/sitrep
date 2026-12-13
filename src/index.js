@@ -81,7 +81,7 @@ Also produce:
 - exec: Executive Summary for senior management. severity (Low/Medium/High/Critical), customerImpact (Yes/No/Pending Verification), operationalImpact (Low/Medium/High), status, executiveAttention (Yes/No), businessService, usersImpacted (count if known else "Pending Verification"), businessImpact (ONE sentence), currentRisk (ONE sentence).
 - plain: 2-3 short bullets explaining the situation in layman's terms for a non-technical senior manager (no jargon; use a simple analogy only if it genuinely helps).
 - gaps: up to 5 short items of key information missing from the notes that the author should verify before sending (e.g. "Number of users affected"). Empty array if none.
-- timeline: chronological [{time, event}] entries ONLY from times stated in the notes (empty array if none).
+- timeline: chronological [{time, event}] entries ONLY from times stated in the notes (empty array if none). time as "2135 hrs" (add the date only if events span more than one day); event as one short past-tense business sentence, e.g. "Service Desk received a surge of calls".
 
 ${extras.join('\n')}
 
@@ -89,7 +89,7 @@ Return ONLY valid JSON matching the schema. Keep lists to at most 4 bullets unle
 
   let user;
   if (body.prev) {
-    user = `Here is the CURRENT report (JSON) from earlier:\n${JSON.stringify(body.prev).slice(0, 6000)}\n\nNEW INFORMATION / UPDATE NOTES:\n"""${body.raw}"""\n\nProduce the updated ${t.label} report. Carry forward facts that are still valid, apply the new information, update status, move completed remaining actions into actions taken, and refresh the time reported.`;
+    user = `Here is the CURRENT report (JSON) from earlier:\n${JSON.stringify(body.prev).slice(0, 6000)}\n\nNEW INFORMATION / UPDATE NOTES:\n"""${body.raw}"""\n\nProduce the updated ${t.label} report. Carry forward facts that are still valid, apply the new information, update status, move completed remaining actions into actions taken, KEEP every earlier timeline entry and append new timed events in chronological order, and refresh the time reported.`;
   } else {
     user = `RAW NOTES:\n"""${body.raw}"""`;
   }

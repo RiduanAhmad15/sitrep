@@ -1,6 +1,6 @@
 // SITREP Studio service worker — caches only the app shell so it opens instantly.
 // It never caches /api/ requests or any report text.
-const CACHE = 'sitrep-shell-v1';
+const CACHE = 'sitrep-shell-v2';
 const SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/templates.js', '/favicon.svg', '/manifest.webmanifest', '/icon-192.png'];
 
 self.addEventListener('install', e => {
