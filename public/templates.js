@@ -7,7 +7,7 @@ export const TEMPLATES = {
     label: 'IR — Initial',
     prefix: 'SITREP',
     titleEmoji: '🚨',
-    guide: 'Initial SITREP: first notification. Focus on what is happening, who is affected, and response actions underway. Status is usually WIP, Investigating, Resolution in Progress, Monitoring or Contained.',
+    guide: 'Initial SITREP: first notification. Focus on what is happening, who is affected, and response actions underway. Status is usually WIP, Investigating, Resolution in Progress, Monitoring or Contained. Brief Summary MUST contain, in this order: (1) what is happening, (2) who is affected, (3) if the notes mention a suspected cause, a bullet starting "Preliminary: ..." ending "(not confirmed)", (4) response actions underway, including options being considered such as rollback.',
     sections: [
       { key: 'dateReported', label: 'Date Reported', type: 'field', emoji: '📅' },
       { key: 'timeReported', label: 'Time Reported', type: 'field', emoji: '🕒' },
