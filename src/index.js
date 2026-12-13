@@ -28,7 +28,10 @@ WRITING RULES (organisation-approved):
 - Avoid speculation and avoid assigning blame. Do not name individuals; use roles or teams.
 - Good phrases: "Users were unable to access the service." "Investigation is ongoing." "Services have been restored." "Monitoring continues." "No evidence of malicious activity was identified." "The issue has been contained."
 - Dates as "13 Dec 2026". Times in 24-hour format with "hrs", e.g. "2140 hrs".
-- Title: short, plain, Title Case, no prefix like "SITREP:" (the app adds it), max 8 words.`;
+- Title: name the affected service + the symptom, Title Case, 3-8 words, e.g. "e-Service Portal Form Submission Failure", "Staff Portal Login Disruption". Never generic titles like "Incident Report" or "IT Incident". No prefix like "SITREP:" (the app adds it).
+- Keep EVERY meaningful fact from the notes: suspected causes go in as clearly labelled preliminary findings (e.g. "Preliminary: suspected link to 2100 hrs patch — not confirmed"); options being considered (e.g. rollback) go under response actions.
+- Do not add impacts, teams or actions that the notes do not state or clearly imply.
+- Expand obvious abbreviations for management (svc desk → Service Desk, txns → transactions, DB → database).`;
 
 function buildSchema(t) {
   const fields = {}, lists = {};
