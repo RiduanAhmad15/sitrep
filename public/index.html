@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1220">
+<title>SITREP Studio</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark">S</span>
+    <div><b>SITREP Studio</b><small>Raw notes → management-ready SITREP</small></div>
+  </div>
+  <span class="badge" title="Nothing is saved. Refreshing the page clears everything.">🔒 Not stored</span>
+</header>
+
+<main class="wrap">
+  <!-- INPUT -->
+  <section class="card" aria-labelledby="h-in">
+    <h2 id="h-in"><span class="step">1</span> Report type</h2>
+    <div class="types" role="radiogroup" aria-label="Report type">
+      <button class="type on" data-type="ir" role="radio" aria-checked="true"><span class="ti">🚨</span><b>Incident Report</b><small>Initial · Progress · Complete</small></button>
+      <button class="type" data-type="headsup" role="radio" aria-checked="false"><span class="ti">📢</span><b>Heads-Up</b><small>Early awareness</small></button>
+      <button class="type" data-type="policy" role="radio" aria-checked="false"><span class="ti">🛡️</span><b>Policy Breach</b><small>Human · Process · Tech</small></button>
+    </div>
+
+    <div class="opts">
+      <div class="seg" id="segStage" aria-label="IR stage">
+        <button data-stage="initial" class="on">Initial</button><button data-stage="interim">Progress</button><button data-stage="resolution">Complete</button>
+      </div>
+      <div class="seg" id="segCat" aria-label="Breach category" hidden>
+        <button data-cat="Human" class="on">👤 Human</button><button data-cat="Process">📋 Process</button><button data-cat="Technology">💻 Tech</button>
+      </div>
+      <div class="row">
+        <label>Severity
+          <select id="sev"><option value="auto">Auto</option><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select>
+        </label>
+        <label>Next update
+          <select id="next"><option value="">From notes</option><option value="30">In 30 min</option><option value="60">In 1 hr</option><option value="120">In 2 hrs</option><option value="240">In 4 hrs</option><option value="eod">End of day</option><option value="none">As required</option></select>
+        </label>
+      </div>
+    </div>
+
+    <h2><span class="step">2</span> Paste raw notes</h2>
+    <textarea id="raw" rows="9" maxlength="8000" placeholder="Paste anything — chat snippets, call notes, half sentences.&#10;e.g. 0915 helpdesk calls spike, staff cant login to portal, MFA push not arriving, vendor checking, ~300 users, infra + IAM team on it"></textarea>
+    <div class="meta"><label class="chk"><input type="checkbox" id="mask" checked> Mask IPs, emails &amp; hashes before sending</label><span id="cnt">0 / 8000</span></div>
+    <button class="primary" id="go">✨ Draft SITREP <kbd>Ctrl ↵</kbd></button>
+    <p class="fine">Drafted by Cloudflare Workers AI (zero data retention, not used for training). Nothing is saved by this app — review before sending.</p>
+  </section>
+
+  <!-- OUTPUT -->
+  <section class="card out" aria-labelledby="h-out">
+    <div class="outhead">
+      <h2 id="h-out"><span class="step">3</span> Draft</h2>
+      <div class="toggles">
+        <label class="sw"><input type="checkbox" id="tEmoji" checked><i></i>Emojis</label>
+        <label class="sw"><input type="checkbox" id="tExec"><i></i>Exec summary</label>
+        <label class="sw"><input type="checkbox" id="tPlain"><i></i>Plain English</label>
+      </div>
+    </div>
+
+    <div id="empty" class="empty">
+      <div class="ei">📝</div>
+      <p>Your SITREP appears here, formatted for WhatsApp with <b>bold</b> headers.</p>
+    </div>
+
+    <div id="result" hidden>
+      <div class="bubble" id="preview" aria-live="polite"></div>
+      <textarea id="editor" class="editor" hidden></textarea>
+      <div id="gaps" class="gaps" hidden></div>
+      <div class="actions">
+        <button class="primary wa" id="wa">WhatsApp</button>
+        <button class="btn" id="copy">📋 Copy</button>
+        <button class="btn" id="edit">✏️ Edit</button>
+        <button class="btn ghost" id="clear">Clear</button>
+      </div>
+
+      <div class="update">
+        <h3>Update on the fly</h3>
+        <p class="fine">Paste new developments. The draft is rewritten with the current report type and stage (e.g. switch to <b>Progress</b> or <b>Complete</b> above first).</p>
+        <textarea id="upd" rows="3" maxlength="8000" placeholder="e.g. 1030 vendor restarted MFA service, logins restored, monitoring till 1200"></textarea>
+        <button class="btn strong" id="goUpd">🔄 Update draft</button>
+      </div>
+    </div>
+    <div id="busy" class="busy" hidden><span class="spin"></span><span id="busyTxt">Drafting…</span></div>
+    <div id="err" class="err" hidden></div>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
