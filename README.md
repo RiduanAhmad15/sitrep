@@ -17,6 +17,7 @@ Templates follow the organisation's Incident Report Knowledge Base v1.0 (busines
 - "Update on the fly" — paste new developments and the draft is rewritten (e.g. Initial → Progress → Complete)
 - Severity / next-update overrides, "Verify before sending" gap list, manual edit
 - Copy, or open straight in WhatsApp
+- Installable app (Add to Home Screen on iPhone/Android, Install on desktop Chrome/Edge)
 - Masks IPs, emails and hashes in the browser **before** text leaves the device
 
 ## Privacy
