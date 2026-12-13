@@ -15,10 +15,10 @@ export const TEMPLATES = {
       { key: 'incidentOwner', label: 'Incident Owner', type: 'field', emoji: '👤' },
       { key: 'severity', label: 'Severity', type: 'field', emoji: '🚦' },
       { key: 'impactAssessment', label: 'Impact Assessment', type: 'list', emoji: '💥', hint: 'business impact on users, services, operations, customers (max 4)' },
-      { key: 'briefSummary', label: 'Brief Summary', type: 'list', emoji: '📝', hint: 'what is happening; who is affected; response actions underway (2-4 bullets)' },
+      { key: 'briefSummary', label: 'Brief Summary', type: 'list', emoji: '📝', hint: 'what is happening; who is affected (no user count unless the notes state one); response actions underway (2-4 bullets)' },
       { key: 'timeline', label: 'Timeline', type: 'timeline', emoji: '🕑' },
       { key: 'nextCheckPoint', label: 'Next Check Point', type: 'field', emoji: '⏭️' },
-      { key: 'teams', label: 'Teams Working On It', type: 'list', emoji: '👥', hint: 'team names only' }
+      { key: 'teams', label: 'Teams Working On It', type: 'list', emoji: '👥', hint: 'list EVERY team, function or vendor named in the notes as doing the work (e.g. Infra Team, Application Team, Vendor); never leave empty if any are named' }
     ]
   },
   ir_interim: {
@@ -36,7 +36,7 @@ export const TEMPLATES = {
       { key: 'actionsTaken', label: 'Actions Taken', type: 'list', emoji: '✅', hint: 'completed actions' },
       { key: 'remainingActions', label: 'Remaining Actions', type: 'list', emoji: '⏳', hint: 'pending actions' },
       { key: 'nextCheckPoint', label: 'Next Check Point', type: 'field', emoji: '⏭️' },
-      { key: 'teams', label: 'Teams Working On It', type: 'list', emoji: '👥', hint: 'team names only' }
+      { key: 'teams', label: 'Teams Working On It', type: 'list', emoji: '👥', hint: 'list EVERY team, function or vendor named in the notes as doing the work (e.g. Infra Team, Application Team, Vendor); never leave empty if any are named' }
     ]
   },
   ir_resolution: {
@@ -57,7 +57,7 @@ export const TEMPLATES = {
       { key: 'preliminaryFindings', label: 'Preliminary Findings', type: 'list', emoji: '🔍', hint: 'confirmed findings so far' },
       { key: 'rootCause', label: 'Root Cause', type: 'field', emoji: '🎯', optional: true },
       { key: 'correctiveMeasures', label: 'Corrective Measures', type: 'list', emoji: '🛠️', hint: 'actions taken to restore service' },
-      { key: 'teams', label: 'Teams Working On It', type: 'list', emoji: '👥', hint: 'team names only' }
+      { key: 'teams', label: 'Teams Working On It', type: 'list', emoji: '👥', hint: 'list EVERY team, function or vendor named in the notes as doing the work (e.g. Infra Team, Application Team, Vendor); never leave empty if any are named' }
     ]
   },
   headsup: {
