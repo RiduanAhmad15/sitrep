@@ -33,7 +33,7 @@ Recommended: protect the hostname with Cloudflare Access (Zero Trust) so only yo
 ## Deploy
 Cloudflare → Workers & Pages → Create → Import a repository → this repo (no build command). Add custom domain `sitrep.listedin.org`.
 
-By MohdRiduan.
+Developed by MohdRiduan.
 
 ## Changelog
 ### v1.2

@@ -82,3 +82,5 @@ textarea{resize:vertical;line-height:1.45}
 @media (max-width:480px){.actions{grid-template-columns:1fr 1fr}}
 @media (hover:none){.primary kbd{display:none}}
 .ver{font-size:.68rem;font-weight:700;color:var(--blue2);border:1px solid rgba(96,165,250,.4);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.credit{text-align:center;color:var(--mute);font-size:.78rem;padding:6px 16px 28px}
+.credit b{color:var(--ink)}
