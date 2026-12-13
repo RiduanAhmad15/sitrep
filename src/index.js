@@ -119,6 +119,29 @@ function clean(d, t) {
   return out;
 }
 
+
+// On an update: stamp the new reporting time and keep earlier values for anything the model left blank.
+function carryForward(out, prev, now) {
+  const blank = v => !v || /^(pending verification|under investigation|n\/a|none)$/i.test(String(v).trim());
+  const blankList = a => !a || !a.length || a.every(blank);
+  const pf = (prev && prev.fields) || {}, pl = (prev && prev.lists) || {};
+  Object.keys(out.fields).forEach(k => { if (blank(out.fields[k]) && !blank(pf[k])) out.fields[k] = pf[k]; });
+  Object.keys(out.lists).forEach(k => { if (blankList(out.lists[k]) && !blankList(pl[k])) out.lists[k] = pl[k]; });
+  // timeline: union of earlier and new entries, sorted by time
+  const seen = new Set(), all = [];
+  [...((prev && prev.timeline) || []), ...out.timeline].forEach(e => {
+    const key = (e.time + '|' + e.event).toLowerCase();
+    if (!seen.has(key)) { seen.add(key); all.push(e); }
+  });
+  const num = t => { const m = String(t).match(/(\d{3,4})/); return m ? Number(m[1]) : 9999; };
+  out.timeline = all.sort((a, b) => num(a.time) - num(b.time)).slice(0, 20);
+  if (now && now.includes(', ')) {
+    const [d, tm] = now.split(', ');
+    if ('dateReported' in out.fields) out.fields.dateReported = d;
+    if ('timeReported' in out.fields) out.fields.timeReported = tm;
+  }
+}
+
 export async function draft(body, env) {
   const raw = String(body.raw || '').trim();
   if (!raw) return { status: 400, data: { error: 'Please paste some notes first.' } };
@@ -136,7 +159,9 @@ export async function draft(body, env) {
     result = extractJson(r && r.response);
   }
   if (!result) return { status: 502, data: { error: 'The AI could not structure this text. Try again or add a little more detail.' } };
-  return { status: 200, data: { template: tk, draft: clean(result, t) } };
+  const out = clean(result, t);
+  if (body.prev) carryForward(out, body.prev, body.now);
+  return { status: 200, data: { template: tk, draft: out } };
 }
 
 export default {
