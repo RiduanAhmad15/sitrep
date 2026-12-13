@@ -31,6 +31,7 @@ WRITING RULES (organisation-approved):
 - Title: name the affected service + the symptom, Title Case, 3-8 words, e.g. "e-Service Portal Form Submission Failure", "Staff Portal Login Disruption". Never generic titles like "Incident Report" or "IT Incident". No prefix like "SITREP:" (the app adds it).
 - Keep EVERY meaningful fact from the notes: suspected causes go in as clearly labelled preliminary findings (e.g. "Preliminary: suspected link to 2100 hrs patch — not confirmed"); options being considered (e.g. rollback) go under response actions.
 - Do not add impacts, teams or actions that the notes do not state or clearly imply.
+- Keep numbers exactly as stated and never convert one quantity into another (failed transactions are NOT users; calls are NOT users). If user count is unknown, say "Pending Verification".
 - Expand obvious abbreviations for management (svc desk → Service Desk, txns → transactions, DB → database).`;
 
 function buildSchema(t) {
