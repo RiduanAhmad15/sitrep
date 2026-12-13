@@ -81,3 +81,4 @@ textarea{resize:vertical;line-height:1.45}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#e5edff;color:#0b1220;font-weight:700;padding:10px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:20}
 @media (max-width:480px){.actions{grid-template-columns:1fr 1fr}}
 @media (hover:none){.primary kbd{display:none}}
+.ver{font-size:.68rem;font-weight:700;color:var(--blue2);border:1px solid rgba(96,165,250,.4);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}

@@ -1,4 +1,4 @@
-# SITREP Studio
+# SITREP Studio — v1.2
 
 Paste raw incident notes → get a clean, management-ready SITREP formatted for WhatsApp (bold headers, bullet points), in seconds.
 
@@ -34,3 +34,16 @@ Recommended: protect the hostname with Cloudflare Access (Zero Trust) so only yo
 Cloudflare → Workers & Pages → Create → Import a repository → this repo (no build command). Add custom domain `sitrep.listedin.org`.
 
 By MohdRiduan.
+
+## Changelog
+### v1.2
+- Timeline section added to IR Initial and Progress (Complete already had it)
+- Updates keep earlier timeline entries and add new ones in order
+- Updates carry forward owner, severity, teams etc. when the new notes don't mention them
+- Time Reported refreshes to the current time on every update
+- Sharper titles (service + symptom), suspected cause kept as "Preliminary … (not confirmed)", rollback/options kept
+- No invented numbers or trends (failed transactions are not users)
+- Installable app (Add to Home Screen)
+
+### v1.0
+- IR (Initial / Progress / Complete), Heads-Up, Policy Breach; emoji toggle; exec summary; plain English; WhatsApp copy
